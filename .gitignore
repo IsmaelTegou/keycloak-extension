@@ -1,0 +1,24 @@
+# Environment variables
+.env
+
+# Maven
+keycloak-event-listener/target/
+keycloak-event-listener/dependency-reduced-pom.xml
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+postgres_data/
+
+# Services
+org.keycloak.events.EventListenerProviderFactory

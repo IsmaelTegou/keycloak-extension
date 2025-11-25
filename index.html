@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeyPay - Test de Connexion/Déconnexion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            color: #667eea;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .logo p {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .message.info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .logged-in-section {
+            display: none;
+        }
+
+        .user-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .user-info p {
+            margin: 5px 0;
+            color: #495057;
+            font-size: 14px;
+        }
+
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-left: 10px;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-box h3 {
+            color: #667eea;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            color: #555;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .credentials {
+            background: #fff3cd;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        .credentials strong {
+            color: #856404;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>🔐 KeyPay</h1>
+            <p>Système de Notification de Connexion</p>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <!-- Section de connexion -->
+        <div id="loginSection">
+            <div class="info-box">
+                <h3>📱 Test de Notification</h3>
+                <p>Testez le cycle complet : connexion + enregistrement d'appareil + notification + déconnexion.</p>
+                <div class="credentials">
+                    <strong>Identifiants de test:</strong><br>
+                    Username: <code>donald.kuete</code><br>
+                    Password: <code>Test@123</code>
+                </div>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Nom d'utilisateur</label>
+                    <input type="text" id="username" value="donald.kuete" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" value="Test@123" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="loginBtn">
+                    Se connecter
+                    <span class="loader" id="loginLoader"></span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Section utilisateur connecté -->
+        <div id="loggedInSection" class="logged-in-section">
+            <div class="user-info">
+                <p><strong>👤 Utilisateur:</strong> <span id="displayUsername"></span></p>
+                <p><strong>🔑 Session active</strong></p>
+                <p><small id="sessionInfo"></small></p>
+            </div>
+
+            <button type="button" class="btn btn-danger" id="logoutBtn">
+                Se déconnecter
+                <span class="loader" id="logoutLoader"></span>
+            </button>
+
+            <div class="info-box" style="margin-top: 20px;">
+                <h3>✅ Actions effectuées</h3>
+                <p id="actionsLog">
+                    • Connexion réussie<br>
+                    • Appareil enregistré<br>
+                    • Notification envoyée
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const KEYCLOAK_URL = 'http://localhost:8080';
+        const REALM = 'keypay-demo';
+        const CLIENT_ID = 'keypay-demo-client';
+
+        let accessToken = null;
+        let refreshToken = null;
+
+        const loginSection = document.getElementById('loginSection');
+        const loggedInSection = document.getElementById('loggedInSection');
+        const messageDiv = document.getElementById('message');
+        const loginForm = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginLoader = document.getElementById('loginLoader');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const logoutLoader = document.getElementById('logoutLoader');
+        const displayUsername = document.getElementById('displayUsername');
+        const sessionInfo = document.getElementById('sessionInfo');
+
+        function showMessage(text, type) {
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        async function login(username, password) {
+            try {
+                loginBtn.disabled = true;
+                loginLoader.style.display = 'inline-block';
+
+                const tokenUrl = `${KEYCLOAK_URL}/realms/${REALM}/protocol/openid-connect/token`;
+                
+                const params = new URLSearchParams();
+                params.append('client_id', CLIENT_ID);
+                params.append('username', username);
+                params.append('password', password);
+                params.append('grant_type', 'password');
+
+                const response = await fetch(tokenUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: params
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error_description || 'Échec de la connexion');
+                }
+
+                const data = await response.json();
+                accessToken = data.access_token;
+                refreshToken = data.refresh_token;
+                
+                showMessage('✅ Connexion réussie ! Appareil enregistré et notification envoyée.', 'success');
+                
+                // Afficher la section utilisateur connecté
+                displayUsername.textContent = username;
+                sessionInfo.textContent = `Token expires in: ${data.expires_in} secondes`;
+                
+                loginSection.style.display = 'none';
+                loggedInSection.style.display = 'block';
+
+            } catch (error) {
+                showMessage('❌ Erreur: ' + error.message, 'error');
+            } finally {
+                loginBtn.disabled = false;
+                loginLoader.style.display = 'none';
+            }
+        }
+
+        async function logout() {
+            try {
+                logoutBtn.disabled = true;
+                logoutLoader.style.display = 'inline-block';
+
+                const logoutUrl = `${KEYCLOAK_URL}/realms/${REALM}/protocol/openid-connect/logout`;
+                
+                const params = new URLSearchParams();
+                params.append('client_id', CLIENT_ID);
+                params.append('refresh_token', refreshToken);
+
+                const response = await fetch(logoutUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: params
+                });
+
+                // Le logout peut retourner 204 No Content
+                if (response.ok || response.status === 204) {
+                    showMessage('✅ Déconnexion réussie ! Appareil supprimé.', 'success');
+                    
+                    // Réinitialiser
+                    accessToken = null;
+                    refreshToken = null;
+                    
+                    // Afficher la section de connexion
+                    loggedInSection.style.display = 'none';
+                    loginSection.style.display = 'block';
+                } else {
+                    throw new Error('Échec de la déconnexion');
+                }
+
+            } catch (error) {
+                showMessage('❌ Erreur: ' + error.message, 'error');
+            } finally {
+                logoutBtn.disabled = false;
+                logoutLoader.style.display = 'none';
+            }
+        }
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (!username || !password) {
+                showMessage('⚠️ Veuillez remplir tous les champs', 'error');
+                return;
+            }
+
+            await login(username, password);
+        });
+
+        logoutBtn.addEventListener('click', async () => {
+            await logout();
+        });
+
+        // Message d'information au chargement
+        window.addEventListener('load', () => {
+            showMessage('ℹ️ Testez la connexion et la déconnexion', 'info');
+        });
+    </script>
+</body>
+</html>
